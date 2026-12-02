@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { classifyWithConsent, languages, routeCare } from "./routing";
+import { classifyWithConsent, languages, MAX_TRANSCRIPT_LENGTH, routeCare } from "./routing";
 
 describe("local routing", () => {
   it.each([
@@ -21,6 +21,11 @@ describe("local routing", () => {
     "শ্বাস নিতে পারছি না",
   ])("prioritizes emergency phrases in %s", (text) => {
     expect(routeCare(text)).toMatchObject({ kind: "emergency", match: expect.any(String) });
+  });
+
+  it("still detects emergency language beyond the optional provider limit", () => {
+    const voiceTranscript = "other words ".repeat(MAX_TRANSCRIPT_LENGTH) + " cannot breathe";
+    expect(routeCare(voiceTranscript)).toMatchObject({ kind: "emergency", match: "cannot breathe" });
   });
 
   it("shows matched phrases and uses token boundaries", () => {

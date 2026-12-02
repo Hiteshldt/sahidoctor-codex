@@ -1,65 +1,59 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { type Booking, type Outcome, doctorById, statusLabels, times } from "./bookings";
+import { readAppointments, transactAppointments } from "./booking-db";
+import type { Booking, Outcome } from "./bookings";
 
-const key = "sahidoctor-codex:bookings:v1";
-const changed = "sahidoctor-bookings-changed";
+const empty: Booking[] = [];
+let snapshot = empty;
+let channel: BroadcastChannel | undefined;
+const listeners = new Set<() => void>();
+
+function publish(bookings: Booking[]) {
+  snapshot = bookings;
+  listeners.forEach((notify) => notify());
+}
+
+async function refresh() {
+  try {
+    publish(await readAppointments());
+  } catch {
+    // Updating a booking reports persistence errors in the workspace.
+  }
+}
 
 function subscribe(notify: () => void) {
-  function onStorage(event: StorageEvent) {
-    if (event.key === key || event.key === null) notify();
+  listeners.add(notify);
+  if (listeners.size === 1) {
+    if (typeof BroadcastChannel === "function") {
+      channel = new BroadcastChannel("sahidoctor-codex:appointments");
+      channel.onmessage = refresh;
+    }
+    window.addEventListener("focus", refresh);
+    void refresh();
   }
-  window.addEventListener("storage", onStorage);
-  window.addEventListener(changed, notify);
   return () => {
-    window.removeEventListener("storage", onStorage);
-    window.removeEventListener(changed, notify);
+    listeners.delete(notify);
+    if (listeners.size === 0) {
+      window.removeEventListener("focus", refresh);
+      channel?.close();
+      channel = undefined;
+    }
   };
 }
 
-function getSnapshot() {
-  try {
-    return localStorage.getItem(key) ?? "[]";
-  } catch {
-    return "[]";
-  }
-}
-
-function isBooking(booking: Booking | null) {
-  return booking && typeof booking.id === "string" && doctorById(booking.doctorId) &&
-    typeof booking.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(booking.date) &&
-    Number.isFinite(Date.parse(booking.date)) && times.includes(booking.time) &&
-    Object.hasOwn(statusLabels, booking.status) && Array.isArray(booking.history) &&
-    booking.history.every((event) => event && Object.hasOwn(statusLabels, event.status) && Number.isFinite(Date.parse(event.at)));
-}
-
-function parseBookingList(value: string): Booking[] {
-  try {
-    const list = JSON.parse(value);
-    return Array.isArray(list) ? list.filter(isBooking) : [];
-  } catch {
-    return [];
-  }
-}
-
 export function useBookings() {
-  return parseBookingList(useSyncExternalStore(subscribe, getSnapshot, () => "[]"));
+  return useSyncExternalStore(subscribe, () => snapshot, () => empty);
 }
 
 export async function updateBookings(update: (current: Booking[]) => Outcome): Promise<Outcome> {
-  function apply(): Outcome {
-    const result = update(parseBookingList(localStorage.getItem(key) ?? "[]"));
+  try {
+    const result = await transactAppointments(update);
     if (result.ok) {
-      localStorage.setItem(key, JSON.stringify(result.bookings));
-      window.dispatchEvent(new Event(changed));
+      publish(result.bookings);
+      channel?.postMessage("updated");
     }
     return result;
-  }
-
-  try {
-    if (navigator.locks) return await navigator.locks.request(key, apply);
-    return apply();
   } catch {
     return { ok: false, reason: "This browser could not save the demo appointment." };
   }

@@ -24,14 +24,12 @@ export function PatientFlow({ providerEnabled }: { providerEnabled: boolean }) {
 
   function update(value: string) {
     resetResult();
-    setInput(value.slice(0, MAX_TRANSCRIPT_LENGTH));
+    setInput(value);
+    const check = routeCare(value);
+    if (check.kind === "emergency") setResult(check);
   }
 
-  const voice = useVoice((transcript) => {
-    update(transcript);
-    const check = routeCare(transcript);
-    if (check.kind === "emergency") setResult(check);
-  });
+  const voice = useVoice(update);
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -40,7 +38,7 @@ export function PatientFlow({ providerEnabled }: { providerEnabled: boolean }) {
   }
 
   async function askProvider() {
-    if (!consent || !providerEnabled || result?.kind !== "uncertain") return;
+    if (!consent || !providerEnabled || result?.kind !== "uncertain" || input.length > MAX_TRANSCRIPT_LENGTH) return;
     const controller = new AbortController();
     abort.current = controller;
     setBusy(true);
@@ -75,10 +73,7 @@ export function PatientFlow({ providerEnabled }: { providerEnabled: boolean }) {
         <div className="section-title">
           <div><h2>Describe a symptom</h2><p>Type or speak in your preferred language.</p></div>
           <label className="language-label">Language
-            <select value={language} onChange={(event) => {
-              resetResult();
-              setLanguage(event.target.value as Language);
-            }}>
+            <select value={language} onChange={(event) => setLanguage(event.target.value as Language)}>
               {Object.entries(languages).map(([id, lang]) => <option key={id} value={id}>{lang.name}</option>)}
             </select>
           </label>
@@ -116,7 +111,8 @@ export function PatientFlow({ providerEnabled }: { providerEnabled: boolean }) {
           <p className="eyebrow">Care category</p>
           <h2>Couldn’t choose a category</h2>
           <p>{result.reason === "ambiguous" ? "Your text matched more than one category." : "Your text did not match a supported phrase."} Try describing one concern in simpler words.</p>
-          {providerEnabled && result.reason !== "empty" && <div className="consent">
+          {providerEnabled && input.length > MAX_TRANSCRIPT_LENGTH && <p>Shorten the transcript to use the optional provider.</p>}
+          {providerEnabled && result.reason !== "empty" && input.length <= MAX_TRANSCRIPT_LENGTH && <div className="consent">
             <label><input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} /> Allow OpenAI to receive this text once for optional classification.</label>
             <button type="button" className="button secondary" onClick={askProvider} disabled={!consent || busy}>{busy ? "Checking…" : "Ask optional AI"}</button>
           </div>}
