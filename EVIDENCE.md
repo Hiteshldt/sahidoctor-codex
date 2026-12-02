@@ -10,7 +10,7 @@
 
 **Results.** Confirmed `.env`, `.env.local`, and `.env.production` are ignored and `.env.example` remains available for a placeholder. The original Git working tree was clean after inspection. Application tests and builds were not run during this documentation-only stage.
 
-**Commit and PR.** Local architecture commit `94c66631f1ea7079a47beb2af392912780236758` contains [AGENTS.md](AGENTS.md) and [.gitignore](.gitignore). The new repository has no GitHub remote yet. Add the public commit link when the remote is available.
+**Commit and PR.** Local architecture commit `94c66631f1ea7079a47beb2af392912780236758` contains [AGENTS.md](AGENTS.md) and [.gitignore](.gitignore). [View the architecture commit](https://github.com/Hiteshldt/sahidoctor-codex/commit/94c66631f1ea7079a47beb2af392912780236758).
 
 **Next stage.** Plan. Write `PLAN.md` with two improvements and acceptance criteria, then wait for approval before Build.
 
@@ -22,7 +22,7 @@
 
 **Commands and results.** Ran `git diff --cached --check` for the plan. Application checks start in Build. Verified access to the intended GitHub account with `gh auth status`.
 
-**Commit and PR.** Plan baseline lives in the commit titled “Plan the SahiDoctor rebuild and acceptance checks.” Feature PRs start with Build.
+**Commit and PR.** Plan baseline lives in [commit `9f1b957`](https://github.com/Hiteshldt/sahidoctor-codex/commit/9f1b957). Feature PRs start with Build.
 
 ## 3. Build · 2026-12-02
 
@@ -53,3 +53,13 @@
 **Commands and results.** `gh pr comment --body "@codex review"`, `codex exec --ignore-user-config --sandbox read-only --ephemeral -c 'model_reasoning_effort="high"' review --base 9f1b957`, `npm test`, `npm run lint`, `npm run typecheck`, and `npm run build`. All 21 tests and the three checks passed.
 
 **Links.** [Review fixes PR #5](https://github.com/Hiteshldt/sahidoctor-codex/pull/5)
+
+## 6. Document · 2026-12-02
+
+**What I did.** Wrote README setup and demo walkthrough with the original-project credit, optional environment examples, safety boundaries, and two production-browser screenshots. Added a standalone Docker image and Compose service with a loopback port and no provider keys.
+
+**Codex and model.** Codex desktop, `gpt-6.2-sol` at medium effort, and Codex browser tools for the visual evidence and interaction checks.
+
+**Commands and results.** `docker compose config -q` and `docker compose up -d` passed. Verified all three HTML pages, missing consent, deterministic emergency routing, unconfigured-provider fallback, and an oversized request against the container. In the production browser, verified Hindi matching, emergency persistence through a language change, and booking through partner check-in and completion. Physical microphone and configured-provider calls were not exercised.
+
+**Links.** [README](README.md) · [Patient screenshot](docs/screenshots/patient-routing.jpg) · [Partner screenshot](docs/screenshots/partner-history.jpg) · [Documentation PR #6](https://github.com/Hiteshldt/sahidoctor-codex/pull/6)
