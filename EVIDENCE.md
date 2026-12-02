@@ -13,3 +13,13 @@
 **Commit and PR.** Local architecture commit `94c66631f1ea7079a47beb2af392912780236758` contains [AGENTS.md](AGENTS.md) and [.gitignore](.gitignore). The new repository has no GitHub remote yet. Add the public commit link when the remote is available.
 
 **Next stage.** Plan. Write `PLAN.md` with two improvements and acceptance criteria, then wait for approval before Build.
+
+## 2. Plan · 2026-12-02
+
+**What I did.** Wrote [PLAN.md](PLAN.md) with the rebuild order, acceptance criteria, and two improvements. The user gave approval to proceed through implementation and publishing in this Codex chat.
+
+**Codex and model.** Codex desktop with `gpt-6.2-sol` at medium effort, retained to map the existing architecture to concrete boundaries and test cases without inventing requirements.
+
+**Commands and results.** Ran `git diff --cached --check` for the plan. Application checks start in Build. Verified access to the intended GitHub account with `gh auth status`.
+
+**Commit and PR.** Plan baseline lives in the commit titled “Plan the SahiDoctor rebuild and acceptance checks.” Feature PRs start with Build.
