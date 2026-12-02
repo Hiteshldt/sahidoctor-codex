@@ -63,3 +63,23 @@
 **Commands and results.** `docker compose config -q` and `docker compose up -d` passed. Verified all three HTML pages, missing consent, deterministic emergency routing, unconfigured-provider fallback, and an oversized request against the container. In the production browser, verified Hindi matching, emergency persistence through a language change, and booking through partner check-in and completion. Physical microphone and configured-provider calls were not exercised.
 
 **Links.** [README](README.md) · [Patient screenshot](docs/screenshots/patient-routing.jpg) · [Partner screenshot](docs/screenshots/partner-history.jpg) · [Documentation PR #6](https://github.com/Hiteshldt/sahidoctor-codex/pull/6)
+
+## 7. Ship · 2026-12-02
+
+**What I did.** Pushed the independent repository publicly under Hiteshldt, linked a new Vercel project, promoted the production build, and cut the key-free source release. The reference checkout remained clean at `9ad486a`.
+
+**Codex and model.** Codex desktop, `gpt-6.2-sol` at medium effort, using the GitHub and Vercel CLIs and an unauthenticated HTTP smoke test.
+
+**Commands and results.** `gh repo create --public`, `git push`, `vercel link`, `vercel deploy --prod --yes`, `vercel inspect`, and `gh release create v0.1.0`. Vercel reported Ready. The public homepage, appointment page, partner portal, and deterministic emergency endpoint passed HTTP checks without authentication.
+
+**Links.** [Public repository](https://github.com/Hiteshldt/sahidoctor-codex) · [Production URL](https://sahidoctor-codex.vercel.app) · [Runnable source release](https://github.com/Hiteshldt/sahidoctor-codex/releases/tag/v0.1.0)
+
+## 8. Automate · 2026-12-02
+
+**What I did.** Added a least-privilege [GitHub Actions workflow](.github/workflows/checks.yml) that installs from the lockfile and runs lint, typecheck, Vitest, and the production build. It runs for PRs, pushes to main, manual runs, and Mondays at 06:17 UTC (11:47 IST). No credentials are configured.
+
+**Codex and model.** Codex desktop, `gpt-6.2-sol` at medium effort, for a small reproducible workflow and GitHub Actions verification.
+
+**Commands and results.** `gh api` verified the pinned action revisions, and `gh run watch 46873639612 --exit-status` confirmed the PR run passed. The first weekly trigger has not elapsed yet.
+
+**Links.** [Automation PR #7](https://github.com/Hiteshldt/sahidoctor-codex/pull/7) · [Passing PR run](https://github.com/Hiteshldt/sahidoctor-codex/actions/runs/46873639612)
