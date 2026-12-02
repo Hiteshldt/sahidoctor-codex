@@ -18,7 +18,7 @@
 
 **What I did.** Wrote [PLAN.md](PLAN.md) with the rebuild order, acceptance criteria, and two improvements. The user gave approval to proceed through implementation and publishing in this Codex chat.
 
-**Codex and model.** Codex desktop with `gpt-6.2-sol` at medium effort, retained to map the existing architecture to concrete boundaries and test cases without inventing requirements.
+**Codex and model.** Codex desktop with `gpt-6.2-sol` at **high** effort, as recorded for the implementation turn, to map the existing architecture to concrete boundaries and test cases without inventing requirements.
 
 **Commands and results.** Ran `git diff --cached --check` for the plan. Application checks start in Build. Verified access to the intended GitHub account with `gh auth status`.
 
@@ -28,7 +28,7 @@
 
 **What I did.** Implemented a fresh Next.js/Tailwind project in feature PRs. The patient UI accepts text or browser speech for five language options, displays matching rules, and treats consented provider output as a restricted optional classification. The second feature added synthetic clinics, India-time slots, cancellation, partner check-in/completion, and visible booking history. No reference assets, secrets, or patient data were copied.
 
-**Codex and model.** Codex desktop, `gpt-6.2-sol` at medium effort, for scaffold and incremental implementation with a GitHub CLI PR per feature.
+**Codex and model.** Codex desktop, `gpt-6.2-sol` at **high** effort, for scaffold and incremental implementation with a GitHub CLI PR per feature.
 
 **Commands and results.** `npm install`, `npm run lint`, `npm run typecheck`, `npm run build`, and `gh pr create`. The feature branches built successfully. The PostCSS scaffold lint warning was fixed.
 
@@ -38,7 +38,7 @@
 
 **What I did.** Added Vitest coverage for five language paths, emergency precedence, false phrase boundaries, ambiguous input, provider consent and failure, Indian dates near UTC midnight, duplicate slots, cancellations, and allowed appointment transitions.
 
-**Codex and model.** Codex desktop, `gpt-6.2-sol` at medium effort, for deterministic regressions and edge-case selection. The optional provider is mocked in tests, so no API credentials or internet access are needed to execute them.
+**Codex and model.** Codex desktop, `gpt-6.2-sol` at **high** effort, for deterministic regressions and edge-case selection. The optional provider is mocked in tests, so no API credentials or internet access are needed to execute them.
 
 **Commands and results.** `npm test` passed all 19 cases. `npm run lint`, `npm run typecheck`, and `npm run build` passed.
 
@@ -48,7 +48,7 @@
 
 **What I did.** Posted `@codex review` on each implementation PR. GitHub did not return a review during this stage, so I ran a separate Codex CLI review on a detached read-only worktree. It reported two priority-1 emergency display issues and one priority-2 cross-tab booking conflict. The fixes keep a positive check visible through language changes, check the full voice transcript on submission, and serialize competing reservations in IndexedDB transactions. Added regressions for long input and competing reservations. I also checked that leaving the page aborts active browser recognition.
 
-**Codex and model.** The separate CLI review used `gpt-6.1-terra` at **high** effort to examine the application and tests across UI, provider, and storage boundaries. The desktop build turn used `gpt-6.2-sol` at medium effort for the targeted corrections.
+**Codex and model.** The separate CLI review used `gpt-6.1-terra` at **high** effort to examine the application and tests across UI, provider, and storage boundaries. The desktop build turn used `gpt-6.2-sol` at **high** effort for the targeted corrections.
 
 **Commands and results.** `gh pr comment --body "@codex review"`, `codex exec --ignore-user-config --sandbox read-only --ephemeral -c 'model_reasoning_effort="high"' review --base 9f1b957`, `npm test`, `npm run lint`, `npm run typecheck`, and `npm run build`. All 21 tests and the three checks passed.
 
@@ -58,7 +58,7 @@
 
 **What I did.** Wrote README setup and demo walkthrough with the original-project credit, optional environment examples, safety boundaries, and two production-browser screenshots. Added a standalone Docker image and Compose service with a loopback port and no provider keys.
 
-**Codex and model.** Codex desktop, `gpt-6.2-sol` at medium effort, and Codex browser tools for the visual evidence and interaction checks.
+**Codex and model.** Codex desktop, `gpt-6.2-sol` at **high** effort, and Codex browser tools for the visual evidence and interaction checks.
 
 **Commands and results.** `docker compose config -q` and `docker compose up -d` passed. Verified all three HTML pages, missing consent, deterministic emergency routing, unconfigured-provider fallback, and an oversized request against the container. In the production browser, verified Hindi matching, emergency persistence through a language change, and booking through partner check-in and completion. Physical microphone and configured-provider calls were not exercised.
 
@@ -68,7 +68,7 @@
 
 **What I did.** Pushed the independent repository publicly under Hiteshldt, linked a new Vercel project, promoted the production build, and cut the key-free source release. The reference checkout remained clean at `9ad486a`.
 
-**Codex and model.** Codex desktop, `gpt-6.2-sol` at medium effort, using the GitHub and Vercel CLIs and an unauthenticated HTTP smoke test.
+**Codex and model.** Codex desktop, `gpt-6.2-sol` at **high** effort, using the GitHub and Vercel CLIs and an unauthenticated HTTP smoke test.
 
 **Commands and results.** `gh repo create --public`, `git push`, `vercel link`, `vercel deploy --prod --yes`, `vercel inspect`, and `gh release create v0.1.0`. Vercel reported Ready. The public homepage, appointment page, partner portal, and deterministic emergency endpoint passed HTTP checks without authentication.
 
@@ -78,7 +78,7 @@
 
 **What I did.** Added a least-privilege [GitHub Actions workflow](.github/workflows/checks.yml) that installs from the lockfile and runs lint, typecheck, Vitest, and the production build. It runs for PRs, pushes to main, manual runs, and Mondays at 06:17 UTC (11:47 IST). No credentials are configured.
 
-**Codex and model.** Codex desktop, `gpt-6.2-sol` at medium effort, for a small reproducible workflow and GitHub Actions verification.
+**Codex and model.** Codex desktop, `gpt-6.2-sol` at **high** effort, for a small reproducible workflow and GitHub Actions verification.
 
 **Commands and results.** `gh api` verified the pinned action revisions, and `gh run watch 46873639612 --exit-status` confirmed the PR run passed. The first weekly trigger has not elapsed yet.
 
