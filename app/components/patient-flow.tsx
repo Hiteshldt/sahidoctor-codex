@@ -41,14 +41,14 @@ export function PatientFlow({ providerEnabled }: { providerEnabled: boolean }) {
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    voice.cancel();
+    if (voice.isPending()) return;
     resetResult();
     setResult(routeCare(input));
     resultPanel.current?.focus();
   }
 
   async function askProvider() {
-    if (abort.current || !consent || !providerEnabled || result?.kind !== "uncertain" || input.length > MAX_TRANSCRIPT_LENGTH) return;
+    if (voice.isPending() || abort.current || !consent || !providerEnabled || result?.kind !== "uncertain" || input.length > MAX_TRANSCRIPT_LENGTH) return;
     const controller = new AbortController();
     abort.current = controller;
     setBusy(true);
@@ -100,11 +100,11 @@ export function PatientFlow({ providerEnabled }: { providerEnabled: boolean }) {
         </div>
         {voice.voiceError && <p className="status-text" role="status">{voice.voiceError}</p>}
         <div className="actions">
-          <button type="button" className="button secondary" aria-pressed={voice.listening}
+          <button type="button" className="button secondary" aria-pressed={voice.phase !== "idle"} disabled={busy || voice.phase === "finishing"}
             onClick={() => voice.toggle(languages[language].speech)}>
-            {voice.listening ? "Stop listening" : "Use microphone"}
+            {voice.phase === "listening" ? "Stop listening" : voice.phase === "finishing" ? "Finishing transcription…" : "Use microphone"}
           </button>
-          <button className="button primary" type="submit" disabled={!input.trim()}>Find a care category</button>
+          <button className="button primary" type="submit" disabled={!input.trim() || voice.phase !== "idle"}>Find a care category</button>
         </div>
         <p className="form-note">Rules process text on this device. Your browser may use a network service for voice recognition.</p>
       </form>
@@ -128,7 +128,7 @@ export function PatientFlow({ providerEnabled }: { providerEnabled: boolean }) {
           {providerEnabled && input.length > MAX_TRANSCRIPT_LENGTH && <p>Shorten the transcript to use the optional provider.</p>}
           {providerEnabled && result.reason !== "empty" && input.length <= MAX_TRANSCRIPT_LENGTH && <div className="consent">
             <label><input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} /> Allow OpenAI to receive this text once for optional classification.</label>
-            <button type="button" className="button secondary" onClick={askProvider} disabled={!consent || busy}>{busy ? "Checking…" : "Ask optional AI"}</button>
+            <button type="button" className="button secondary" onClick={askProvider} disabled={!consent || busy || voice.phase !== "idle"}>{busy ? "Checking…" : "Ask optional AI"}</button>
           </div>}
         </> : <>
           <p className="eyebrow">Your care result</p>

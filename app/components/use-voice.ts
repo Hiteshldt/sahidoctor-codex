@@ -11,20 +11,21 @@ type SpeechWindow = Window & {
 
 export function useVoice(onTranscript: (transcript: string) => void) {
   const recognition = useRef<Recognition | null>(null);
-  const [listening, setListening] = useState(false);
+  const [phase, setPhase] = useState<"idle" | "listening" | "finishing">("idle");
   const [voiceError, setVoiceError] = useState("");
 
   useEffect(() => () => discardRecording(recognition), []);
 
   function cancel() {
     discardRecording(recognition);
-    setListening(false);
+    setPhase("idle");
     setVoiceError("");
   }
 
   function toggle(locale: string) {
     if (recognition.current) {
       try {
+        setPhase("finishing");
         recognition.current.stop();
       } catch {
         cancel();
@@ -54,7 +55,7 @@ export function useVoice(onTranscript: (transcript: string) => void) {
     function release() {
       if (recognition.current !== instance) return;
       recognition.current = null;
-      setListening(false);
+      setPhase("idle");
     }
 
     instance.onresult = (event) => {
@@ -71,12 +72,18 @@ export function useVoice(onTranscript: (transcript: string) => void) {
 
     try {
       instance.start();
-      setListening(true);
+      setPhase("listening");
     } catch {
       release();
       setVoiceError("Couldn’t start voice input. You can type instead.");
     }
   }
 
-  return { listening, voiceError, toggle, cancel };
+  return {
+    phase,
+    voiceError,
+    toggle,
+    cancel,
+    isPending: () => recognition.current !== null,
+  };
 }
