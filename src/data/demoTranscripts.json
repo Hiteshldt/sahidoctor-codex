@@ -1,0 +1,37 @@
+[
+  {
+    "id": "english",
+    "emoji": "🤒",
+    "label": "Sore throat & fever",
+    "tag": "English",
+    "transcript": "I have had a sore throat and fever for two days, it is quite bad"
+  },
+  {
+    "id": "acidity",
+    "emoji": "🔥",
+    "label": "Pet mein jalan",
+    "tag": "Hinglish",
+    "transcript": "Teen din se khane ke baad pet mein jalan aur khatti dakar aa rahi hai, BP ki goli chalti hai"
+  },
+  {
+    "id": "ear",
+    "emoji": "👂",
+    "label": "कान में सीटी",
+    "tag": "हिंदी",
+    "transcript": "पिछले हफ्ते से कान में सीटी बजती रहती है, रात को ज़्यादा होती है"
+  },
+  {
+    "id": "chest",
+    "emoji": "🚨",
+    "label": "Chest pain + breathless",
+    "tag": "Emergency",
+    "transcript": "Achanak se chhati mein bahut tez dard ho raha hai aur saans lene mein taklif"
+  },
+  {
+    "id": "noisy",
+    "emoji": "〰️",
+    "label": "Unclear / noisy audio",
+    "tag": "Fallback",
+    "transcript": "...mmm...kuch...dard..."
+  }
+]

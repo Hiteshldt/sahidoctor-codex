@@ -1,8 +1,11 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next';
 
-const config: NextConfig = {
-  output: "standalone",
+const nextConfig: NextConfig = {
+  // Standalone server build (NOT static export) — API routes proxy STT/TTS/LLM so keys stay server-side.
+  output: 'standalone',
+  devIndicators: false,
+  images: { unoptimized: true },
   poweredByHeader: false,
 };
 
-export default config;
+export default nextConfig;

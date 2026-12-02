@@ -1,0 +1,27 @@
+services:
+  sahidoctor:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sahidoctor
+    ports:
+      - "3000:3000"
+    # Starts WITHOUT any keys. To enable optional engines, create a .env
+    # (copy .env.example) — values are read from it if present.
+    environment:
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY:-}
+      - OPENROUTER_MODEL=${OPENROUTER_MODEL:-openrouter/free}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - OPENAI_MODEL=${OPENAI_MODEL:-gpt-4o-mini}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-2.5-flash}
+      - SARVAM_API_KEY=${SARVAM_API_KEY:-}
+      - SARVAM_STT_MODEL=${SARVAM_STT_MODEL:-saarika:v2.5}
+      - SARVAM_TTS_MODEL=${SARVAM_TTS_MODEL:-bulbul:v2}
+      - SARVAM_TTS_SPEAKER=${SARVAM_TTS_SPEAKER:-anushka}
+      - STT_BASE_URL=${STT_BASE_URL:-}
+      - STT_MODEL=${STT_MODEL:-Systran/faster-whisper-small}
+      - STT_API_KEY=${STT_API_KEY:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped

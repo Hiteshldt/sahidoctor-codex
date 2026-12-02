@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #0e7c70;
+  --color-brand-dark: #0a5c54;
+  --color-brand-soft: #e3f4f1;
+  --color-ink: #0b1b1a;
+  --color-muted: #667085;
+  --color-canvas: #f4f6f8;
+  --color-line: #e7ebef;
+  --color-danger: #e5484d;
+  --color-danger-ink: #a92630;
+  --color-danger-soft: #fff2f2;
+  --color-whatsapp: #1fa855;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Noto Sans Tamil", "Noto Sans Bengali", "Nirmala UI", sans-serif;
+}
+
+/* App-like: the page never scrolls; screens manage their own space. */
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; background: #e9eef0; color: var(--color-ink); }
+body { font-size: 17px; line-height: 1.45; -webkit-tap-highlight-color: transparent; -webkit-font-smoothing: antialiased; }
+button { -webkit-user-select: none; user-select: none; touch-action: manipulation; }
+button:focus-visible, a:focus-visible, textarea:focus-visible { outline: 3px solid #f5a524; outline-offset: 2px; }
+
+@utility app-gutter {
+  padding-inline: 1rem;
+  @media (width >= 64rem) { padding-inline: 1.5rem; }
+}
+
+/* the glowing talk button (phone tab bar + desktop dock) */
+@keyframes talk-glow {
+  0% { box-shadow: 0 0 0 0 rgba(20,184,166,.65), 0 6px 22px -2px rgba(14,124,112,.6); }
+  70% { box-shadow: 0 0 0 14px rgba(20,184,166,0), 0 8px 30px 0 rgba(20,184,166,.8); }
+  100% { box-shadow: 0 0 0 0 rgba(20,184,166,0), 0 6px 22px -2px rgba(14,124,112,.6); }
+}
+.talk-glow { animation: talk-glow 2s ease-out infinite; }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.pt-safe { padding-top: max(env(safe-area-inset-top), 0px); }
+.pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 16px); }
+
+/* screen + sheet transitions */
+@keyframes screen-in { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
+.screen-in { animation: screen-in .28s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes sheet-up { from { transform: translateY(100%) } to { transform: none } }
+.sheet-up { animation: sheet-up .32s cubic-bezier(.2,.9,.2,1) both; }
+@keyframes fade-in { from { opacity: 0 } to { opacity: 1 } }
+.fade-in { animation: fade-in .2s ease both; }
+
+/* mic orb */
+@keyframes ripple { 0% { transform: scale(1); opacity: .45 } 100% { transform: scale(1.4); opacity: 0 } }
+.orb-ripple::before, .orb-ripple::after {
+  content: ""; position: absolute; inset: 0; border-radius: 9999px; background: var(--color-brand); z-index: -1;
+  animation: ripple 2.6s cubic-bezier(.2,.6,.4,1) infinite;
+}
+.orb-ripple::after { animation-delay: 1.3s; }
+@keyframes breathe { 0%,100% { transform: scale(1) } 50% { transform: scale(1.06) } }
+.breathe { animation: breathe 2.4s ease-in-out infinite; }
+@keyframes spin-slow { to { transform: rotate(360deg) } }
+.spin-slow { animation: spin-slow 1.4s linear infinite; }
+@keyframes eq { 0%,100% { transform: scaleY(.35) } 50% { transform: scaleY(1) } }
+.eq span { display: block; width: 5px; border-radius: 3px; background: currentColor; animation: eq 1s ease-in-out infinite; transform-origin: center; }
+.eq span:nth-child(2) { animation-delay: .15s } .eq span:nth-child(3) { animation-delay: .3s } .eq span:nth-child(4) { animation-delay: .45s } .eq span:nth-child(5) { animation-delay: .6s }
+
+@media (prefers-reduced-motion: reduce) {
+  .orb-ripple::before, .orb-ripple::after, .breathe, .eq span, .screen-in, .sheet-up, .talk-glow { animation: none !important; }
+}
+@media print {
+  html, body { overflow: visible; height: auto; background: white; }
+  .no-print { display: none !important; }
+  .print-area { position: static !important; overflow: visible !important; }
+}

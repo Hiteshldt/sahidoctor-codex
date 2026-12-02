@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>SahiDoctor — Pitch Deck</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --brand: #0e7c70; --deep: #0a403b; --ink: #0b1b1a; --muted: #5d6f6d; --line: #dbe5e3; --soft: #e6f5f2; --red: #b42318; }
+  body { font-family: -apple-system, "Segoe UI", Inter, Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif; color: var(--ink); }
+  .slide { width: 1280px; height: 720px; padding: 60px 72px; position: relative; overflow: hidden; page-break-after: always; }
+  .slide:last-child { page-break-after: auto; }
+  .k { font-size: 14px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--brand); }
+  h1 { font-size: 46px; line-height: 1.08; letter-spacing: -.025em; margin-top: 12px; }
+  h1 em { font-style: normal; color: var(--brand); }
+  .sub { font-size: 21px; line-height: 1.45; color: #2a3a39; margin-top: 16px; }
+  ul.clean { list-style: none; margin-top: 22px; }
+  ul.clean li { font-size: 19px; line-height: 1.4; padding: 9px 0 9px 30px; position: relative; color: #1f2f2e; }
+  ul.clean li::before { content: ""; position: absolute; left: 4px; top: 17px; width: 10px; height: 10px; border-radius: 50%; background: var(--brand); }
+  b { font-weight: 700; }
+  .foot { position: absolute; bottom: 24px; left: 72px; right: 72px; display: flex; justify-content: space-between; font-size: 12.5px; color: #8a9a98; }
+  /* phone mockup */
+  .phone { width: 250px; border-radius: 34px; background: #0b1b1a; padding: 9px; box-shadow: 0 30px 60px -28px rgba(10,64,59,.55); flex-shrink: 0; }
+  .phone img { display: block; width: 100%; border-radius: 26px; }
+  .phone.crop { height: 420px; overflow: hidden; }
+  .phone.crop img { height: 100%; object-fit: cover; object-position: top; }
+  .cap { margin-top: 14px; font-size: 16px; line-height: 1.35; text-align: center; color: #2a3a39; }
+  .cap b { display: block; font-size: 17px; color: var(--ink); }
+  .dark { background: radial-gradient(120% 120% at 0% 0%, #13907f 0%, #0a403b 55%, #072d29 100%); color: #fff; }
+  .dark .k { color: #8ee3d6; }
+  .dark .sub { color: rgba(255,255,255,.86); }
+  .dark .foot { color: rgba(255,255,255,.55); }
+  .chip { display: inline-block; border-radius: 999px; padding: 7px 14px; font-size: 15px; font-weight: 700; margin: 0 8px 8px 0; background: rgba(255,255,255,.12); color: #fff; }
+  .chip.l { background: var(--soft); color: #0a5c54; }
+  .stat { border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; background: #fff; }
+  .stat .n { font-size: 40px; font-weight: 800; letter-spacing: -.02em; color: var(--brand); line-height: 1; }
+  .stat .t { font-size: 15.5px; line-height: 1.35; margin-top: 8px; color: #2a3a39; }
+  .stat .s { font-size: 11.5px; color: #8a9a98; margin-top: 6px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 26px; }
+  th, td { text-align: left; padding: 13px 14px; border-bottom: 1px solid var(--line); font-size: 16px; line-height: 1.35; vertical-align: top; }
+  th { font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  td:first-child { font-weight: 800; width: 16%; }
+  td.ok { color: #0a5c54; font-weight: 600; }
+  .phase { border-radius: 18px; padding: 22px 24px; background: #f6f9f8; border: 1px solid var(--line); }
+  .phase h3 { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--brand); }
+  .phase h4 { font-size: 22px; margin-top: 6px; }
+  .phase p { font-size: 16.5px; line-height: 1.45; margin-top: 10px; color: #2a3a39; }
+  .quote { font-size: 30px; line-height: 1.3; font-weight: 700; letter-spacing: -.01em; }
+  code { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+</style>
+</head>
+<body>
+
+<!-- 1 · Cover -->
+<section class="slide dark" style="display:flex; align-items:center; gap:56px">
+  <div style="flex:1">
+    <p class="k">Build for Bharat · Round 2 · Healthcare access</p>
+    <h1 style="font-size:78px; margin-top:18px">SahiDoctor</h1>
+    <p style="font-size:34px; font-weight:700; margin-top:14px; line-height:1.2">Bolo apni takleef.<br/>Pahuncho sahi doctor tak.</p>
+    <p class="sub" style="max-width:560px">Speak your health problem in your own language. SahiDoctor finds the right kind of doctor, books the visit, and briefs the doctor in English.</p>
+    <div style="margin-top:26px"><span class="chip">🎙 Voice-first</span><span class="chip">11 Indian languages</span><span class="chip">Works with no API keys</span></div>
+  </div>
+  <div class="phone"><img src="deck-assets/phone-home.jpg" alt="SahiDoctor home screen in Hinglish" /></div>
+  <div class="foot"><span>github.com/Hiteshldt/sahidoctor</span><span>Hitesh Gupta · hiteshgupta.xyz</span></div>
+</section>
+
+<!-- 2 · Problem -->
+<section class="slide">
+  <p class="k">The problem</p>
+  <h1>People know what hurts.<br/>They don’t know <em>which doctor</em> to see.</h1>
+  <div style="display:grid; grid-template-columns: 1.05fr 1fr; gap:44px; margin-top:28px">
+    <div>
+      <p class="quote">“Teen din se khane ke baad pet mein jalan hai…”</p>
+      <p class="sub" style="margin-top:12px">…and the app asks her to search for <b>“Gastroenterologist”</b>, in English.</p>
+      <ul class="clean">
+        <li><b>Wrong specialist</b> = ₹300–800 wasted, half a day lost, care delayed</li>
+        <li><b>Parents and elders</b> can’t type English medical terms, so they guess or give up</li>
+        <li><b>Doctors</b> get rushed, unclear histories with no duration or severity</li>
+      </ul>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; align-content:start">
+      <div class="stat"><div class="n">98%</div><div class="t">of India’s 958M internet users read in Indian languages</div><div class="s">IAMAI–Kantar 2025</div></div>
+      <div class="stat"><div class="n">548M</div><div class="t">rural internet users: our first audience</div><div class="s">IAMAI–Kantar 2025</div></div>
+      <div class="stat"><div class="n">149M+</div><div class="t">Indians aged 60+, often booking via family</div><div class="s">UNFPA 2023</div></div>
+      <div class="stat"><div class="n">66%</div><div class="t">of specialist outpatient care is paid out of pocket</div><div class="s">NHA 2023–24</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>SahiDoctor</span><span>2 · Problem & users</span></div>
+</section>
+
+<!-- 3 · Solution -->
+<section class="slide">
+  <p class="k">The solution</p>
+  <h1>One conversation. <em>Right doctor.</em> Booked.</h1>
+  <div style="display:flex; justify-content:space-between; gap:28px; margin-top:24px">
+    <div style="width:250px"><div class="phone crop"><img src="deck-assets/phone-chat.jpg" alt="Hands-free chat in Hinglish" /></div><p class="cap"><b>1 · Just speak</b>Hands-free. Asks 2 short questions. Follows your language.</p></div>
+    <div style="width:250px"><div class="phone crop"><img src="deck-assets/phone-result.jpg" alt="Specialist result with nearby doctors" /></div><p class="cap"><b>2 · Right specialist, nearby</b>Plain-language answer, real doctors, real free slots.</p></div>
+    <div style="width:250px"><div class="phone crop"><img src="deck-assets/phone-doctor.jpg" alt="Doctor profile with slot picker" /></div><p class="cap"><b>3 · Book in a tap</b>UPI, card or pay at clinic.</p></div>
+    <div style="width:250px"><div class="phone crop"><img src="deck-assets/phone-brief.jpg" alt="English OPD brief for the doctor" /></div><p class="cap"><b>4 · Brief the doctor</b>English OPD summary, shareable on WhatsApp.</p></div>
+  </div>
+  <div class="foot"><span>SahiDoctor</span><span>3 · Solution</span></div>
+</section>
+
+<!-- 4 · Safety + languages -->
+<section class="slide" style="display:flex; gap:60px; align-items:center">
+  <div style="flex:1">
+    <p class="k">Safe by design · built for Bharat</p>
+    <h1>A router, <em>not a doctor.</em><br/>Emergencies come first.</h1>
+    <ul class="clean">
+      <li><b>Offline red-flag check on every turn</b>: chest pain, stroke signs, self-harm jump straight to <b>108 / 112 / Tele-MANAS</b></li>
+      <li><b>No diagnosis, no medicines</b>. Unclear cases go to a General Physician</li>
+      <li><b>Speaks your language back</b>, in text and voice</li>
+    </ul>
+    <div style="margin-top:22px"><span class="chip l">English</span><span class="chip l">हिंदी</span><span class="chip l">Hinglish</span><span class="chip l">বাংলা</span><span class="chip l">मराठी</span><span class="chip l">தமிழ்</span><span class="chip l">తెలుగు</span><span class="chip l">ગુજરાતી</span><span class="chip l">ಕನ್ನಡ</span><span class="chip l">മലയാളം</span><span class="chip l">ਪੰਜਾਬੀ</span></div>
+  </div>
+  <div class="phone crop" style="height:540px"><img src="deck-assets/phone-emergency.jpg" alt="Emergency screen in Hinglish" /></div>
+  <div class="foot"><span>SahiDoctor</span><span>4 · Safety & languages</span></div>
+</section>
+
+<!-- 5 · Clinics -->
+<section class="slide">
+  <p class="k">For doctors & clinics · /partner</p>
+  <h1>Every patient arrives with <em>a reason</em> and a booked slot.</h1>
+  <div style="display:grid; grid-template-columns: 1.55fr 1fr; gap:40px; margin-top:28px; align-items:start">
+    <img src="deck-assets/desktop-partner.jpg" alt="Doctor's day queue in the partner portal" style="width:100%; border-radius:14px; border:1px solid var(--line); box-shadow:0 24px 50px -30px rgba(10,64,59,.6)" />
+    <ul class="clean" style="margin-top:0">
+      <li><b>Doctor</b>: today’s queue with each patient’s reason, slots & leave, earnings</li>
+      <li><b>Front desk</b>: check-ins, and walk-in or phone bookings into the same real slots</li>
+      <li><b>Clinic admin</b>: doctors, fees, timings, bookings and payouts; changes go live in the patient app</li>
+      <li><b>Zero software cost</b> for small clinics to start</li>
+    </ul>
+  </div>
+  <div class="foot"><span>SahiDoctor</span><span>5 · Partner portal</span></div>
+</section>
+
+<!-- 6 · Dependencies -->
+<section class="slide">
+  <p class="k">What it depends on</p>
+  <h1>Every outside service is optional. <em>The core runs free and offline.</em></h1>
+  <table>
+    <tr><th>Layer</th><th>Default (free)</th><th>Optional upgrade</th><th>If it gets costly or stops</th></tr>
+    <tr><td>Listening</td><td>Browser speech recognition (Chrome / Android)</td><td>Sarvam Saarika, or self-hosted Whisper</td><td class="ok">Fall back to the browser; typing and keyboard dictation always work</td></tr>
+    <tr><td>Speaking</td><td>Device voices, best-quality first</td><td>Sarvam Bulbul natural Indian voices</td><td class="ok">Text is always on screen</td></tr>
+    <tr><td>Understanding</td><td><b>Offline rules engine</b> in 11 languages: instant, ₹0</td><td>Any LLM (OpenRouter free models, OpenAI, Gemini) for complex sentences, 12 s cap</td><td class="ok">Rules keep answering; swap the model with one env variable</td></tr>
+    <tr><td>Emergency</td><td>Offline red-flag detector</td><td>None needed</td><td class="ok">Never depends on the network</td></tr>
+    <tr><td>Hosting</td><td>One Docker container, no keys</td><td>Postgres + OTP sign-in for production</td><td class="ok">Portable: any cloud or a ₹500/month VPS</td></tr>
+  </table>
+  <div class="foot"><span>SahiDoctor</span><span>6 · Dependencies</span></div>
+</section>
+
+<!-- 7 · Launch -->
+<section class="slide">
+  <p class="k">Launch plan</p>
+  <h1>Start at the <em>clinic reception desk.</em> Grow on WhatsApp.</h1>
+  <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:22px; margin-top:30px">
+    <div class="phase"><h3>0–3 months</h3><h4>Pilot</h4><p>15–20 clinics in two Tier-2/3 towns. Onboard each in a day on /partner. A QR at reception: <b>“Bolkar doctor dhundein”</b>. Front desks add walk-ins, so every clinic brings its patients.</p></div>
+    <div class="phase"><h3>3–9 months</h3><h4>Spread</h4><p>Every OPD brief shared on WhatsApp links back: each share is a demo. Partner with ASHA workers and pharmacies who already guide patients.</p></div>
+    <div class="phase"><h3>9–18 months</h3><h4>Scale</h4><p>Android app (PWA already installable), multi-branch hospital chains. <b>Revenue:</b> ₹19 per online booking; clinics free to start; paid tier for reminders and analytics later.</p></div>
+  </div>
+  <p class="sub" style="margin-top:26px"><b>90-day pilot targets:</b> ≥85% routed to the right specialist first time · ≥80% of voice chats completed by non-English users · ≥60% of doctors using the brief.</p>
+  <div class="foot"><span>SahiDoctor</span><span>7 · Launch</span></div>
+</section>
+
+<!-- 8 · About me -->
+<section class="slide" style="display:grid; grid-template-columns: 1.15fr 1fr; gap:56px; align-items:center">
+  <div>
+    <p class="k">Why I built this</p>
+    <p class="quote" style="margin-top:16px; font-size:34px">“My mother found it hard to use these apps, and to know which doctor she even needed.”</p>
+    <p class="sub">If it’s hard for her, it’s hard for millions of parents across Bharat. SahiDoctor is the app I wanted to hand her: <b>she just speaks, the way she’d talk to the compounder at the clinic.</b></p>
+    <p style="margin-top:28px; font-size:22px; font-weight:800">Hitesh Gupta</p>
+    <p style="font-size:17px; color:var(--muted); margin-top:4px">I make design and software, and mix the two · <b style="color:var(--brand)">hiteshgupta.xyz</b></p>
+  </div>
+  <div class="stat" style="padding:26px 28px; background:#f6f9f8">
+    <p class="k" style="font-size:12.5px">Built solo, end to end</p>
+    <ul class="clean" style="margin-top:10px">
+      <li>Product, UX and engineering: patient app + partner portal</li>
+      <li>Offline symptom engine & red-flag gate in <b>11 languages</b></li>
+      <li>Hands-free voice conversation with language switching</li>
+      <li><b>~8,600 lines</b> of TypeScript · <b>190+ tests</b> · one-command Docker</li>
+    </ul>
+  </div>
+  <div class="foot"><span>SahiDoctor</span><span>8 · About</span></div>
+</section>
+
+<!-- 9 · Try it -->
+<section class="slide dark" style="display:flex; align-items:center; gap:48px">
+  <div style="flex:1">
+    <p class="k">Try it in one command</p>
+    <h1 style="font-size:21px; margin-top:18px; line-height:1.6; white-space:nowrap"><code>git clone https://github.com/Hiteshldt/sahidoctor<br/>cd sahidoctor && docker compose up</code></h1>
+    <p class="sub">Open <b>localhost:3000</b>. Tap the glowing mic or “Try a demo”. Clinic side: <b>/partner</b> (demo PIN on screen).</p>
+    <p class="sub">No keys needed. Optional: <code>OPENROUTER_API_KEY</code>, <code>SARVAM_API_KEY</code> in <code>.env</code>.</p>
+    <p style="font-size:30px; font-weight:800; margin-top:34px">Bolo. SahiDoctor sunega.</p>
+  </div>
+  <img src="deck-assets/desktop-home.jpg" alt="SahiDoctor website on desktop" style="width:470px; border-radius:14px; box-shadow:0 30px 60px -24px rgba(0,0,0,.6)" />
+  <div class="foot"><span>SahiDoctor · Voice-first healthcare routing for Bharat</span><span>9</span></div>
+</section>
+
+</body>
+</html>
