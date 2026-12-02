@@ -2,17 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-type RecognitionEvent = { results: ArrayLike<ArrayLike<{ transcript: string }>> };
-type Recognition = {
-  lang: string;
-  interimResults: boolean;
-  onresult: ((event: RecognitionEvent) => void) | null;
-  onerror: (() => void) | null;
-  onend: (() => void) | null;
-  start: () => void;
-  stop: () => void;
-  abort: () => void;
-};
+import { discardRecording, type Recognition } from "../../lib/voice";
 
 type SpeechWindow = Window & {
   SpeechRecognition?: new () => Recognition;
@@ -21,23 +11,25 @@ type SpeechWindow = Window & {
 
 export function useVoice(onTranscript: (transcript: string) => void) {
   const recognition = useRef<Recognition | null>(null);
-  const [listening, setListening] = useState(false);
+  const [phase, setPhase] = useState<"idle" | "listening" | "finishing">("idle");
   const [voiceError, setVoiceError] = useState("");
 
-  useEffect(() => () => {
-    const active = recognition.current;
-    if (active) {
-      active.onend = null;
-      active.onerror = null;
-      active.onresult = null;
-      active.abort();
-      recognition.current = null;
-    }
-  }, []);
+  useEffect(() => () => discardRecording(recognition), []);
+
+  function cancel() {
+    discardRecording(recognition);
+    setPhase("idle");
+    setVoiceError("");
+  }
 
   function toggle(locale: string) {
     if (recognition.current) {
-      recognition.current.stop();
+      try {
+        setPhase("finishing");
+        recognition.current.stop();
+      } catch {
+        cancel();
+      }
       return;
     }
 
@@ -48,7 +40,13 @@ export function useVoice(onTranscript: (transcript: string) => void) {
       return;
     }
 
-    const instance = new Constructor();
+    let instance: Recognition;
+    try {
+      instance = new Constructor();
+    } catch {
+      setVoiceError("Couldn’t start voice input. You can type instead.");
+      return;
+    }
     recognition.current = instance;
     instance.lang = locale;
     instance.interimResults = false;
@@ -57,7 +55,7 @@ export function useVoice(onTranscript: (transcript: string) => void) {
     function release() {
       if (recognition.current !== instance) return;
       recognition.current = null;
-      setListening(false);
+      setPhase("idle");
     }
 
     instance.onresult = (event) => {
@@ -74,12 +72,18 @@ export function useVoice(onTranscript: (transcript: string) => void) {
 
     try {
       instance.start();
-      setListening(true);
+      setPhase("listening");
     } catch {
       release();
       setVoiceError("Couldn’t start voice input. You can type instead.");
     }
   }
 
-  return { listening, voiceError, toggle };
+  return {
+    phase,
+    voiceError,
+    toggle,
+    cancel,
+    isPending: () => recognition.current !== null,
+  };
 }

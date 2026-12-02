@@ -86,3 +86,15 @@ export function changeStatus(bookings: Booking[], id: string, status: Status, no
       : item),
   };
 }
+
+export function groupAppointments(bookings: readonly Booking[]) {
+  const active: Booking[] = [];
+  const history: Booking[] = [];
+  for (const booking of bookings) {
+    const isActive = booking.status === "booked" || booking.status === "checked-in";
+    (isActive ? active : history).push(booking);
+  }
+  active.sort((a, b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
+  history.sort((a, b) => (b.history.at(-1)?.at ?? "").localeCompare(a.history.at(-1)?.at ?? ""));
+  return { active, history };
+}

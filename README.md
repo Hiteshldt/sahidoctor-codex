@@ -4,6 +4,8 @@ A Codex rebuild of SahiDoctor (original: https://github.com/Hiteshldt/sahidoctor
 
 SahiDoctor is a care-navigation demo for typed or spoken sample phrases in English, Hindi, Hinglish, Tamil, and Bengali. It shows which local rules matched and lets you try booking, cancelling, and processing a synthetic appointment.
 
+[Open the live demo](https://sahidoctor-codex.vercel.app)
+
 ## Run without keys
 
 With Docker and Compose installed, run this from the repository root.
@@ -25,7 +27,7 @@ npm run dev
 
 1. On **Find care**, choose a language and use **Try sample text**, or use browser speech recognition in a supported browser. Press **Find a care category** to see the matching phrase and specialty.
 2. Open **View demo appointments**, choose a clinic and date, and reserve an available time. Times use India Standard Time.
-3. In **Partner portal**, check in and complete the visit. The visible history records each change. You can also cancel a fresh booking from **Appointments** to free the slot.
+3. In **Partner portal**, check in and complete the visit. Switch to **History** to see each change for completed or cancelled appointments. You can also cancel a fresh booking from **Appointments** to free the slot.
 4. To try the emergency path safely, use the sample text `I cannot breathe`. The local emergency card takes precedence over other matches. Do not click the call link as part of a demo.
 
 ![Patient routing with a matched Hindi phrase](docs/screenshots/patient-routing.jpg)

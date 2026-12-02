@@ -83,3 +83,13 @@
 **Commands and results.** `gh api` verified the pinned action revisions, and `gh run watch 46873639612 --exit-status` confirmed the PR run passed. The first weekly trigger has not elapsed yet.
 
 **Links.** [Automation PR #7](https://github.com/Hiteshldt/sahidoctor-codex/pull/7) · [Passing PR run](https://github.com/Hiteshldt/sahidoctor-codex/actions/runs/46873639612)
+
+## Submission polish · 2026-12-02
+
+**What changed.** Refined the responsive care, appointments, and partner screens. Active appointments now follow slot order, with a separate history for completed and cancelled visits. Typing or changing the input language detaches stale speech handlers. A second read-only review found an edge case when a user submitted during dictation; the app now waits for the transcript before accepting analysis. The regression test simulates delayed speech containing an emergency phrase.
+
+**Codex and model.** Used the desktop Codex turn with `gpt-6.2-sol` at high effort to combine browser QA, code fixes, and publishing. Used `gpt-6.1-terra` at high effort for a separate read-only review of the polish diff.
+
+**Commands and results.** `npm test` passed all 24 cases. Lint, typecheck, production build, and dependency audit passed. Checked Hindi and Tamil routing, emergency precedence, booking order, cancellation, and partner history in the desktop and mobile browser. Microphone events and configured-provider responses were simulated in tests. The rebuilt key-free image served all three routes.
+
+**Links.** [Polish PR #9](https://github.com/Hiteshldt/sahidoctor-codex/pull/9) · [Production](https://sahidoctor-codex.vercel.app) · [Updated screenshots](docs/screenshots)
