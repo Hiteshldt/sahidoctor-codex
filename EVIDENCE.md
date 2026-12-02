@@ -23,3 +23,23 @@
 **Commands and results.** Ran `git diff --cached --check` for the plan. Application checks start in Build. Verified access to the intended GitHub account with `gh auth status`.
 
 **Commit and PR.** Plan baseline lives in the commit titled “Plan the SahiDoctor rebuild and acceptance checks.” Feature PRs start with Build.
+
+## 3. Build · 2026-12-02
+
+**What I did.** Implemented a fresh Next.js/Tailwind project in feature PRs. The patient UI accepts text or browser speech for five language options, displays matching rules, and treats consented provider output as a restricted optional classification. The second feature added synthetic clinics, India-time slots, cancellation, partner check-in/completion, and visible booking history. No reference assets, secrets, or patient data were copied.
+
+**Codex and model.** Codex desktop, `gpt-6.2-sol` at medium effort, for scaffold and incremental implementation with a GitHub CLI PR per feature.
+
+**Commands and results.** `npm install`, `npm run lint`, `npm run typecheck`, `npm run build`, and `gh pr create`. The feature branches built successfully. The PostCSS scaffold lint warning was fixed.
+
+**Links.** [Foundation PR #1](https://github.com/Hiteshldt/sahidoctor-codex/pull/1) · [Routing PR #2](https://github.com/Hiteshldt/sahidoctor-codex/pull/2) · [Appointments PR #3](https://github.com/Hiteshldt/sahidoctor-codex/pull/3)
+
+## 4. Test · 2026-12-02
+
+**What I did.** Added Vitest coverage for five language paths, emergency precedence, false phrase boundaries, ambiguous input, provider consent and failure, Indian dates near UTC midnight, duplicate slots, cancellations, and allowed appointment transitions.
+
+**Codex and model.** Codex desktop, `gpt-6.2-sol` at medium effort, for deterministic regressions and edge-case selection. The optional provider is mocked in tests, so no API credentials or internet access are needed to execute them.
+
+**Commands and results.** `npm test` passed all 19 cases. `npm run lint`, `npm run typecheck`, and `npm run build` passed.
+
+**Links.** [Domain regression PR #4](https://github.com/Hiteshldt/sahidoctor-codex/pull/4)
