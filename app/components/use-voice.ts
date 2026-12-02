@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type RecognitionEvent = { results: ArrayLike<ArrayLike<{ transcript: string }>> };
 type Recognition = {
@@ -11,6 +11,7 @@ type Recognition = {
   onend: (() => void) | null;
   start: () => void;
   stop: () => void;
+  abort: () => void;
 };
 
 type SpeechWindow = Window & {
@@ -22,6 +23,17 @@ export function useVoice(onTranscript: (transcript: string) => void) {
   const recognition = useRef<Recognition | null>(null);
   const [listening, setListening] = useState(false);
   const [voiceError, setVoiceError] = useState("");
+
+  useEffect(() => () => {
+    const active = recognition.current;
+    if (active) {
+      active.onend = null;
+      active.onerror = null;
+      active.onresult = null;
+      active.abort();
+      recognition.current = null;
+    }
+  }, []);
 
   function toggle(locale: string) {
     if (recognition.current) {
@@ -43,15 +55,18 @@ export function useVoice(onTranscript: (transcript: string) => void) {
     setVoiceError("");
 
     function release() {
+      if (recognition.current !== instance) return;
       recognition.current = null;
       setListening(false);
     }
 
     instance.onresult = (event) => {
+      if (recognition.current !== instance) return;
       const transcript = Array.from(event.results, (result) => result[0]?.transcript ?? "").join(" ");
       onTranscript(transcript);
     };
     instance.onerror = () => {
+      if (recognition.current !== instance) return;
       setVoiceError("Voice input didn’t complete. Check microphone access or type instead.");
       release();
     };

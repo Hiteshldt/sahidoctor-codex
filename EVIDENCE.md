@@ -43,3 +43,13 @@
 **Commands and results.** `npm test` passed all 19 cases. `npm run lint`, `npm run typecheck`, and `npm run build` passed.
 
 **Links.** [Domain regression PR #4](https://github.com/Hiteshldt/sahidoctor-codex/pull/4)
+
+## 5. Review · 2026-12-02
+
+**What I did.** Posted `@codex review` on each implementation PR. GitHub did not return a review during this stage, so I ran a separate Codex CLI review on a detached read-only worktree. It reported two priority-1 emergency display issues and one priority-2 cross-tab booking conflict. The fixes keep a positive check visible through language changes, check the full voice transcript on submission, and serialize competing reservations in IndexedDB transactions. Added regressions for long input and competing reservations. I also checked that leaving the page aborts active browser recognition.
+
+**Codex and model.** The separate CLI review used `gpt-6.1-terra` at **high** effort to examine the application and tests across UI, provider, and storage boundaries. The desktop build turn used `gpt-6.2-sol` at medium effort for the targeted corrections.
+
+**Commands and results.** `gh pr comment --body "@codex review"`, `codex exec --ignore-user-config --sandbox read-only --ephemeral -c 'model_reasoning_effort="high"' review --base 9f1b957`, `npm test`, `npm run lint`, `npm run typecheck`, and `npm run build`. All 21 tests and the three checks passed.
+
+**Links.** [Review fixes PR #5](https://github.com/Hiteshldt/sahidoctor-codex/pull/5)
