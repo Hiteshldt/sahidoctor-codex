@@ -2,32 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 
-type RecognitionEvent = { results: ArrayLike<ArrayLike<{ transcript: string }>> };
-type Recognition = {
-  lang: string;
-  interimResults: boolean;
-  onresult: ((event: RecognitionEvent) => void) | null;
-  onerror: (() => void) | null;
-  onend: (() => void) | null;
-  start: () => void;
-  stop: () => void;
-  abort: () => void;
-};
+import { discardRecording, type Recognition } from "../../lib/voice";
 
 type SpeechWindow = Window & {
   SpeechRecognition?: new () => Recognition;
   webkitSpeechRecognition?: new () => Recognition;
 };
-
-function discardRecording(reference: { current: Recognition | null }) {
-  const active = reference.current;
-  if (!active) return;
-  reference.current = null;
-  active.onend = null;
-  active.onerror = null;
-  active.onresult = null;
-  active.abort();
-}
 
 export function useVoice(onTranscript: (transcript: string) => void) {
   const recognition = useRef<Recognition | null>(null);
@@ -44,7 +24,11 @@ export function useVoice(onTranscript: (transcript: string) => void) {
 
   function toggle(locale: string) {
     if (recognition.current) {
-      recognition.current.stop();
+      try {
+        recognition.current.stop();
+      } catch {
+        cancel();
+      }
       return;
     }
 

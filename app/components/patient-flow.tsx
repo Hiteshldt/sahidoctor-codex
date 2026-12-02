@@ -13,6 +13,7 @@ export function PatientFlow({ providerEnabled }: { providerEnabled: boolean }) {
   const [consent, setConsent] = useState(false);
   const [busy, setBusy] = useState(false);
   const abort = useRef<AbortController | null>(null);
+  const resultPanel = useRef<HTMLElement>(null);
   const [providerFeedback, setProviderFeedback] = useState("");
 
   useEffect(() => () => {
@@ -43,6 +44,7 @@ export function PatientFlow({ providerEnabled }: { providerEnabled: boolean }) {
     voice.cancel();
     resetResult();
     setResult(routeCare(input));
+    resultPanel.current?.focus();
   }
 
   async function askProvider() {
@@ -106,7 +108,7 @@ export function PatientFlow({ providerEnabled }: { providerEnabled: boolean }) {
         </div>
         <p className="form-note">Rules process text on this device. Your browser may use a network service for voice recognition.</p>
       </form>
-      <section className={"panel result-panel" + (result?.kind === "emergency" ? " emergency" : "")} aria-live="polite" aria-label="Care result">
+      <section ref={resultPanel} tabIndex={-1} className={"panel result-panel" + (result?.kind === "emergency" ? " emergency" : "")} aria-live="polite" aria-label="Care result">
         {result?.kind === "emergency" ? <>
           <p className="eyebrow">Emergency match</p>
           <h2>Seek emergency help now</h2>
@@ -114,9 +116,9 @@ export function PatientFlow({ providerEnabled }: { providerEnabled: boolean }) {
           <a className="button danger" href="tel:112">Call 112 in India</a>
         </> : result?.kind === "matched" ? <>
           <p className="eyebrow">{result.source === "rules" ? "On-device rules" : "Optional AI classification"}</p>
-          <h2>{specialties[result.specialty][language]}</h2>
+          <h2 lang={languages[language].speech}>{specialties[result.specialty][language]}</h2>
           {result.matches.length > 0 && <p>Matched {result.matches.join(", ")}.</p>}
-          <p>Use this care category to explore the demo directory.</p>
+          <p>Explore available demo slots in the matching clinic.</p>
           <Link className="button primary" href={"/appointments?specialty=" + result.specialty}>View demo appointments</Link>
         </> : result?.kind === "uncertain" ? <>
           <p className="eyebrow">Care category</p>
@@ -129,10 +131,10 @@ export function PatientFlow({ providerEnabled }: { providerEnabled: boolean }) {
             <button type="button" className="button secondary" onClick={askProvider} disabled={!consent || busy}>{busy ? "Checking…" : "Ask optional AI"}</button>
           </div>}
         </> : <>
-          <p className="eyebrow">Care category</p>
+          <p className="eyebrow">Your care result</p>
           <div className="result-symbol" aria-hidden="true"><span /><span /><span /></div>
-          <h2>Your result appears here</h2>
-          <p>See the suggested specialty and the words that matched.</p>
+          <h2>Start with one concern</h2>
+          <p>Use sample text to see the suggested specialty and which words matched.</p>
         </>}
       </section>
     </div>

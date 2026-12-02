@@ -4,21 +4,23 @@ import { useSyncExternalStore } from "react";
 import { readAppointments, transactAppointments } from "./booking-db";
 import type { Booking, Outcome } from "./bookings";
 
-const empty: Booking[] = [];
-let snapshot = empty;
+type Snapshot = { bookings: Booking[]; status: "loading" | "ready" | "unavailable" };
+
+const initial: Snapshot = { bookings: [], status: "loading" };
+let snapshot = initial;
 let channel: BroadcastChannel | undefined;
 const listeners = new Set<() => void>();
 
-function publish(bookings: Booking[]) {
-  snapshot = bookings;
+function publish(next: Snapshot) {
+  snapshot = next;
   listeners.forEach((notify) => notify());
 }
 
 async function refresh() {
   try {
-    publish(await readAppointments());
+    publish({ bookings: await readAppointments(), status: "ready" });
   } catch {
-    // Updating a booking reports persistence errors in the workspace.
+    publish({ ...snapshot, status: "unavailable" });
   }
 }
 
@@ -43,14 +45,14 @@ function subscribe(notify: () => void) {
 }
 
 export function useBookings() {
-  return useSyncExternalStore(subscribe, () => snapshot, () => empty);
+  return useSyncExternalStore(subscribe, () => snapshot, () => initial);
 }
 
 export async function updateBookings(update: (current: Booking[]) => Outcome): Promise<Outcome> {
   try {
     const result = await transactAppointments(update);
     if (result.ok) {
-      publish(result.bookings);
+      publish({ bookings: result.bookings, status: "ready" });
       channel?.postMessage("updated");
     }
     return result;
