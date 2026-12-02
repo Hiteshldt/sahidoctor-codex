@@ -78,3 +78,16 @@ textarea::placeholder { color: #667e76; }
   .hero-break { display: none; }
   .footer-inner { align-items: flex-start; flex-direction: column; gap: 6px; padding-block: 13px; }
 }
+
+.subpage h1 { font-size: clamp(2.65rem, 6.6vw, 4.1rem); }
+.browse-link { display: inline-block; margin-top: 10px; }
+.slot-panel { max-width: 760px; }
+.booking-controls { display: flex; flex-wrap: wrap; gap: 14px 19px; margin: 16px 0; }
+.booking-controls label { display: grid; gap: 6px; font-size: .9rem; }
+.booking-feedback { color: var(--brand); font-weight: 650; min-height: 1.5em; margin: 12px 0; }
+.appointment-list { margin-top: 14px; display: grid; gap: 14px; max-width: 760px; }
+.appointment-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.appointment .actions:not(:empty) { margin-top: 15px; }
+.history { list-style: decimal inside; margin-top: 14px; border-top: 1px solid var(--line); padding-top: 10px; }
+.history li { padding: 4px 0; }
+.history time { color: var(--muted); font-size: .86rem; margin-left: 6px; }
