@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { book, changeStatus, datesForBooking, isTaken, type Outcome } from "./bookings";
+import { book, changeStatus, datesForBooking, groupAppointments, isTaken, type Outcome } from "./bookings";
 
 const now = new Date("2026-12-02T19:00:00Z");
 const slot = { doctorId: "gp", date: "2026-12-04", time: "09:30" } as const;
@@ -43,4 +43,17 @@ describe("demo appointments", () => {
     expect(completed[0].history.map((event) => event.status)).toEqual(["booked", "checked-in", "completed"]);
     expect(isTaken(completed, slot.doctorId, slot.date, slot.time)).toBe(true);
   });
+});
+
+it("orders active visits by slot and puts the latest closed visits first in history", () => {
+  let bookings = successful(book([], { ...slot, time: "15:30" }, now, "later"));
+  bookings = successful(book(bookings, slot, now, "earlier"));
+  bookings = successful(book(bookings, { ...slot, doctorId: "eye" }, now, "closed-a"));
+  bookings = successful(book(bookings, { ...slot, doctorId: "ent" }, now, "closed-b"));
+  bookings = successful(changeStatus(bookings, "closed-a", "cancelled", now));
+  bookings = successful(changeStatus(bookings, "closed-b", "cancelled", new Date(now.getTime() + 1000)));
+  const { active, history } = groupAppointments(bookings);
+  expect(active.map(({ id }) => id)).toEqual(["earlier", "later"]);
+  expect(history.map(({ id }) => id)).toEqual(["closed-b", "closed-a"]);
+  expect(bookings[0].id).toBe("later");
 });

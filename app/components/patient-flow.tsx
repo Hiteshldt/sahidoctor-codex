@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { type CareResult, type Language, isSpecialty, languages, MAX_TRANSCRIPT_LENGTH, routeCare, specialties } from "../../lib/routing";
 import { useVoice } from "./use-voice";
@@ -13,6 +13,12 @@ export function PatientFlow({ providerEnabled }: { providerEnabled: boolean }) {
   const [consent, setConsent] = useState(false);
   const [busy, setBusy] = useState(false);
   const abort = useRef<AbortController | null>(null);
+  const [providerFeedback, setProviderFeedback] = useState("");
+
+  useEffect(() => () => {
+    abort.current?.abort();
+    abort.current = null;
+  }, []);
 
   function resetResult() {
     abort.current?.abort();
@@ -20,6 +26,7 @@ export function PatientFlow({ providerEnabled }: { providerEnabled: boolean }) {
     setBusy(false);
     setConsent(false);
     setResult(null);
+    setProviderFeedback("");
   }
 
   function update(value: string) {
@@ -33,15 +40,17 @@ export function PatientFlow({ providerEnabled }: { providerEnabled: boolean }) {
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    voice.cancel();
     resetResult();
     setResult(routeCare(input));
   }
 
   async function askProvider() {
-    if (!consent || !providerEnabled || result?.kind !== "uncertain" || input.length > MAX_TRANSCRIPT_LENGTH) return;
+    if (abort.current || !consent || !providerEnabled || result?.kind !== "uncertain" || input.length > MAX_TRANSCRIPT_LENGTH) return;
     const controller = new AbortController();
     abort.current = controller;
     setBusy(true);
+    setProviderFeedback("");
     try {
       const response = await fetch("/api/route-care", {
         method: "POST",
@@ -49,15 +58,17 @@ export function PatientFlow({ providerEnabled }: { providerEnabled: boolean }) {
         signal: controller.signal,
         body: JSON.stringify({ transcript: input, consent: true }),
       });
-      if (!response.ok) return;
+      if (!response.ok) throw new Error("Classification unavailable");
       const reply: unknown = await response.json();
       if (!controller.signal.aborted && reply && typeof reply === "object" &&
         "kind" in reply && reply.kind === "matched" && "specialty" in reply &&
         isSpecialty(reply.specialty)) {
         setResult({ kind: "matched", source: "provider", matches: [], specialty: reply.specialty });
+      } else if (!controller.signal.aborted) {
+        setProviderFeedback("Optional AI did not find a care category.");
       }
     } catch {
-      // The local result stays visible on network or provider failure.
+      if (!controller.signal.aborted) setProviderFeedback("Optional AI is unavailable. You can still use the local checker.");
     } finally {
       if (abort.current === controller) {
         abort.current = null;
@@ -73,16 +84,16 @@ export function PatientFlow({ providerEnabled }: { providerEnabled: boolean }) {
         <div className="section-title">
           <div><h2>Describe a symptom</h2><p>Type or speak in your preferred language.</p></div>
           <label className="language-label">Language
-            <select value={language} onChange={(event) => setLanguage(event.target.value as Language)}>
+            <select value={language} onChange={(event) => { voice.cancel(); setLanguage(event.target.value as Language); }}>
               {Object.entries(languages).map(([id, lang]) => <option key={id} value={id}>{lang.name}</option>)}
             </select>
           </label>
         </div>
         <label htmlFor="symptom" className="sr-only">Symptom text</label>
         <textarea id="symptom" autoComplete="off" maxLength={MAX_TRANSCRIPT_LENGTH} value={input}
-          placeholder={languages[language].sample} onChange={(event) => update(event.target.value)} />
+          placeholder={languages[language].sample} onChange={(event) => { voice.cancel(); update(event.target.value); }} />
         <div className="text-buttons">
-          <button className="text-button" type="button" onClick={() => update(languages[language].sample)}>Try sample text</button>
+          <button className="text-button" type="button" onClick={() => { voice.cancel(); update(languages[language].sample); }}>Try sample text</button>
           <span className="muted character-count">{input.length}/{MAX_TRANSCRIPT_LENGTH}</span>
         </div>
         {voice.voiceError && <p className="status-text" role="status">{voice.voiceError}</p>}
@@ -111,6 +122,7 @@ export function PatientFlow({ providerEnabled }: { providerEnabled: boolean }) {
           <p className="eyebrow">Care category</p>
           <h2>Couldn’t choose a category</h2>
           <p>{result.reason === "ambiguous" ? "Your text matched more than one category." : "Your text did not match a supported phrase."} Try describing one concern in simpler words.</p>
+          {providerFeedback && <p>{providerFeedback}</p>}
           {providerEnabled && input.length > MAX_TRANSCRIPT_LENGTH && <p>Shorten the transcript to use the optional provider.</p>}
           {providerEnabled && result.reason !== "empty" && input.length <= MAX_TRANSCRIPT_LENGTH && <div className="consent">
             <label><input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} /> Allow OpenAI to receive this text once for optional classification.</label>
